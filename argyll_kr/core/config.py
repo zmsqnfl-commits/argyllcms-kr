@@ -106,7 +106,7 @@ class ConfigManager:
 
     def __init__(self, app_root: Optional[Path] = None):
         self.app_root = app_root or get_app_root()
-        self.data_dir = (Path(os.environ["LOCALAPPDATA"]) / "SenaCore" / "ColorStudio" if app_root is None else self.app_root / "data")
+        self.data_dir = (Path(os.environ["LOCALAPPDATA"]) / "SenaCore" / "ColorStudioBundle" if app_root is None else self.app_root / "data")
         self.presets_dir = self.data_dir / "presets"
         self.illuminants_dir = self.data_dir / "illuminants"
         self.logs_dir = self.data_dir / "logs"
@@ -140,13 +140,29 @@ class ConfigManager:
             except Exception:
                 pass
 
+        # A moved portable folder must not keep using the previous copy.
+        bundled = self.app_root / "Argyll_V3.5.0" / "bin"
+        old = Path(cfg.argyll_bin)
+        if (not cfg.argyll_bin or old.parent.name == "Argyll_V3.5.0") and validate_argyll_bin(str(bundled))[0]:
+            if old != bundled and cfg.argyll_bin:
+                def relocate(value):
+                    if isinstance(value, str):
+                        return value.replace(str(old.parent / "ref") + os.sep,
+                                             str(bundled.parent / "ref") + os.sep)
+                    if isinstance(value, dict):
+                        return {k: relocate(v) for k, v in value.items()}
+                    return value
+                cfg.tab_states = relocate(cfg.tab_states)
+            cfg.argyll_bin = str(bundled)
         if not cfg.argyll_bin or not validate_argyll_bin(cfg.argyll_bin)[0]:
             detected = detect_argyll_bin(self.app_root)
             if detected:
                 cfg.argyll_bin = detected
 
-        if not cfg.working_folder or not os.path.isdir(cfg.working_folder):
-            cfg.working_folder = os.path.expanduser("~")
+        if not self.settings_file.exists() or not os.path.isdir(cfg.working_folder):
+            folder = self.data_dir / "Projects"
+            folder.mkdir(exist_ok=True)
+            cfg.working_folder = str(folder)
 
         cfg.font_size = max(9, min(15, int(cfg.font_size or 10)))
         if cfg.theme not in ("light", "dark"):

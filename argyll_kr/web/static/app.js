@@ -143,7 +143,7 @@ function syncTopBar(argyllStatus) {
   const b = document.getElementById("badge-argyll");
   const ok = argyllStatus?.ok;
   APP.argyllOk = !!ok;
-  b.textContent = ok ? "ArgyllCMS 연결됨" : "Argyll 경로 확인";
+  b.textContent = ok ? "ArgyllCMS 준비됨" : "Argyll 경로 확인";
   b.title = argyllStatus?.message || "";
   b.className = "badge " + (ok ? "badge-ok" : "badge-warn");
 
@@ -417,7 +417,7 @@ function renderHomeTab(root) {
         <h1>어떤 작업을 시작할까요?</h1>
         <p>${isExpert ? "프리셋을 불러오거나 측정 옵션과 명령어를 직접 조정하세요." : "차트는 측정기 없이 만들 수 있어요. 실제 색을 측정할 때 기기를 연결하세요."}</p>
       </div>
-      ${APP.argyllOk ? "" : `<div class="status-banner warn"><span>처음 사용하시나요? ArgyllCMS 3.5.0을 별도로 풀고 환경 설정에서 bin 폴더를 선택하세요.</span><button type="button" class="btn" data-nav="7">환경 설정 →</button></div>`}
+      ${APP.argyllOk ? "" : `<div class="status-banner warn"><span>내장 도구를 찾지 못했습니다. ZIP 전체를 풀고 Argyll_V3.5.0 폴더 옆에서 실행하세요.</span><button type="button" class="btn" data-nav="7">환경 설정 →</button></div>`}
       <div class="studio-tasks">
         ${task("printer", "PRINT", 4, "프린터 프로파일 만들기",
           "용지와 잉크에 맞춰 차트를 인쇄하고 측정해 ICC 프로파일을 만듭니다.", "프린터 마법사 시작")}
@@ -1870,7 +1870,7 @@ function renderSettingsTab(root) {
       const boot = await apiGet("/api/bootstrap");
       APP.presets = boot.presets;
       APP.binLoaded = APP.config.argyll_bin;
-      showToast("ArgyllCMS 연결됨 · 기존 작업은 추천 프리셋을 다시 선택하세요.");
+      showToast("ArgyllCMS 준비됨 · 기존 작업은 추천 프리셋을 다시 선택하세요.");
     }
     applyThemeAndFont();
   };

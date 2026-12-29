@@ -23,6 +23,17 @@ class ReleaseTests(unittest.TestCase):
     def get(self, path):
         return self.client.get(path, base_url=self.host, headers=self.headers)
 
+    def test_auto_setup(self):
+        folder = self.root / "Argyll_V3.5.0" / "bin"
+        folder.mkdir(parents=True)
+        for tool in ["targen", "colprof", "dispcal"]:
+            (folder / (tool + ".exe")).touch()
+        cfg = ConfigManager(self.root)
+        cfg.settings_file.unlink()
+        state = cfg.load()
+        self.assertEqual(Path(state.argyll_bin), folder)
+        self.assertTrue(Path(state.working_folder).is_dir())
+
     def test_ui(self):
         self.assertIn(b"SenaCore", self.get("/").data)
         self.assertIn("presets", self.get("/api/bootstrap").json)
