@@ -1,0 +1,3 @@
+dadb465bf5c58a3ed096b1959bd5cc18832061d1f1e5a342bb1200f4074976e0  SenaCore-Color-Studio-0.1.0-beta.1-source.zip
+6df1319bf26e07bd19d2cde93a24da1b3e34c27d9eaeb9a8a95d8f1ff7be0b63  SenaCore-Color-Studio-0.1.0-beta.1-windows-x64.zip
+3a905244cada82f20a78fd327512e8e9222e1415aacd7f84bc6a45d4b1f70224  SenaCore-Color-Studio.exe
