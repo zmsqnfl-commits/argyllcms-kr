@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.spec
+.venv/
+build/
+dist/
+.env*
+*.log
+settings.json
+Argyll_V*/
+ArgyllGUI_KR_Files/
+*.ti[123]
+*.icc
+*.icm
+*.tif*
